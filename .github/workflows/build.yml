@@ -1,3 +1,19 @@
-   container:
-     image: node:16
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: python:3.11
+
+    steps:
+      - name: Checkout del repositorio
         uses: actions/checkout@v3
+
+      - name: Correr la aplicación
+        run: python app.py
